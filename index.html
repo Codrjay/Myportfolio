@@ -22,6 +22,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){var t;try{t=localStorage.getItem("ej-theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)})();</script>
 <script src="assets/js/site-errors.js"></script>
+<link rel="stylesheet" href="assets/gap-story.css">
+<script src="assets/js/gap-story.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -787,7 +789,7 @@ footer{border-top:1px solid var(--line-dark);margin-top:96px;padding-top:28px;di
     <p class="eyebrow">My thought process</p>
     <h2>The answers are already in your data.</h2>
     <p class="manifesto">Most owners never see them, so cash stays tight and they are stuck, unsure what to do next. That space is the Decision Gap. Business intelligence is the bridge, and I build it from the data you already have.</p>
-    <figure class="dg-art rv" id="gapArt"><svg class="bridge" viewBox="0 0 1000 440" role="img" aria-labelledby="dgmT dgmD" xmlns="http://www.w3.org/2000/svg"><title id="dgmT">The Decision Gap Model: five decision stages</title><desc id="dgmD">Every owner question sits at one of five decision stages: Sense, Interpret, Decide, Act and Communicate. Share of the 131 questions at each stage: Sense 47 percent, Interpret 6, Decide 34, Act 2, Communicate 11. Sense and Decide together hold 81 percent.</desc><text x="40" y="52" class="dg-mono dg-dim">WHERE THE 131 QUESTIONS GOT STUCK</text><text x="960" y="52" text-anchor="end" class="dg-mono dg-dim">SHARE OF QUESTIONS</text><line x1="40" y1="318" x2="960" y2="318" stroke="#2A3140" stroke-width="1.5"/><rect x="48" y="122.0" width="104" height="196.0" rx="6" class="dp-bar hot" style="transition-delay:0.15s"/><text x="100" y="106.0" text-anchor="middle" class="dp-val hot">47%</text><rect x="248" y="293.0" width="104" height="25.0" rx="6" class="dp-bar" style="transition-delay:0.27s"/><text x="300" y="277.0" text-anchor="middle" class="dp-val">6%</text><rect x="448" y="176.2" width="104" height="141.8" rx="6" class="dp-bar hot" style="transition-delay:0.39s"/><text x="500" y="160.2" text-anchor="middle" class="dp-val hot">34%</text><rect x="648" y="309.7" width="104" height="8.3" rx="6" class="dp-bar" style="transition-delay:0.51s"/><text x="700" y="293.7" text-anchor="middle" class="dp-val">2%</text><rect x="848" y="272.1" width="104" height="45.9" rx="6" class="dp-bar" style="transition-delay:0.63s"/><text x="900" y="256.1" text-anchor="middle" class="dp-val">11%</text><path d="M60 372 H940" class="dg-cable" pathLength="1"/><path d="M928 362 L944 372 L928 382" fill="none" stroke="#7CC4FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="372" r="9" class="dp-node hot"/><text x="100" y="414" text-anchor="middle" class="dp-name">Sense</text><circle cx="300" cy="372" r="9" class="dp-node"/><text x="300" y="414" text-anchor="middle" class="dp-name">Interpret</text><circle cx="500" cy="372" r="9" class="dp-node hot"/><text x="500" y="414" text-anchor="middle" class="dp-name">Decide</text><circle cx="700" cy="372" r="9" class="dp-node"/><text x="700" y="414" text-anchor="middle" class="dp-name">Act</text><circle cx="900" cy="372" r="9" class="dp-node"/><text x="900" y="414" text-anchor="middle" class="dp-name">Communicate</text></svg><ol class="dp-list"><li class="hot"><span>Sense</span><i style="--w:100%"></i><b>47%</b></li><li class=""><span>Interpret</span><i style="--w:13%"></i><b>6%</b></li><li class="hot"><span>Decide</span><i style="--w:72%"></i><b>34%</b></li><li class=""><span>Act</span><i style="--w:4%"></i><b>2%</b></li><li class=""><span>Communicate</span><i style="--w:23%"></i><b>11%</b></li></ol><ul class="dg-key"><li><i class="k-dec"></i>Blue: Sense and Decide, where 81% of the questions stalled</li><li><i style="background:#3A4355"></i>Grey: the other three stages</li></ul><figcaption><span>The Decision Gap Model</span><span>131 real owner questions, Reddit and Quora</span></figcaption></figure>
+    <figure class="dg-art rv" id="gapArt"><div class="gs" data-gap-story></div><ol class="dp-list"><li class="hot"><span>Sense</span><i style="--w:100%"></i><b>47%</b></li><li class=""><span>Interpret</span><i style="--w:13%"></i><b>6%</b></li><li class="hot"><span>Decide</span><i style="--w:72%"></i><b>34%</b></li><li class=""><span>Act</span><i style="--w:4%"></i><b>2%</b></li><li class=""><span>Communicate</span><i style="--w:23%"></i><b>11%</b></li></ol><ul class="dg-key"><li><i class="k-dec"></i>Bigger hole, more owners stuck. Sense and Decide hold 81% of the questions.</li></ul><figcaption><span>The Decision Gap Model</span><span>131 real owner questions, Reddit and Quora</span></figcaption></figure>
     <div class="steps steps-5">
       <div class="step rv"><span class="mono">Stage 01 &middot; Sense <em class="stall">Most owners stall here</em></span><h3>What is going on?</h3><p>Sales, costs, cash and stock in one honest view, so you can see your situation clearly.</p><b class="step-v">47% of questions</b></div>
       <div class="step rv"><span class="mono">Stage 02 &middot; Interpret</span><h3>What does it mean?</h3><p>Turning the numbers into meaning: money made, money leaking, or cash tied up.</p><b class="step-v">6% of questions</b></div>
@@ -1030,7 +1032,7 @@ document.addEventListener("DOMContentLoaded",function(){ document.querySelectorA
    A card with an empty name or company stays hidden, and the whole section hides if no card is ready. */
 var TESTI = [
   {img:"assets/testimonial-1.webp", name:"Elizabeth Adesola", stars:5, role:"CEO and Founder", company:"Capstone Travels and Tours Limited", alt:"WhatsApp message from a client saying working with me has been seamless and impactful, and that the apps were well tailored to their accounting needs."},
-  {img:"assets/testimonial-2.webp", name:"Chidinma Philip", stars:5, role:"Founder", company:"Golden Crisp Foods", alt:"WhatsApp message from a ShopBoss user saying it helps them track loyal customers, understand their numbers, track profits, expenses and sales, and that it tells them what to restock and which credit is overdue."}
+  {img:"assets/testimonial-3.webp", name:"Chidinma Philip", stars:5, role:"Founder", company:"Golden Crisp Foods", alt:"WhatsApp message from a ShopBoss user saying it has helped them track loyal customers, understand their numbers, track profits, expenses and sales, and that it tells them what to restock and which credit is overdue."}
 ];
 (function(){
   var ok = TESTI.filter(function(t){ return t.img && t.name && t.company; });
@@ -1343,6 +1345,7 @@ function renderDGM(){
     '<div><dt>What it produced</dt><dd>The Decision Gap series on LinkedIn, the Numbers Playbook course, and the way I scope every client build.</dd></div></dl>'+
     '<div class="tags"><span class="tag">Qualitative research</span><span class="tag">Data coding</span><span class="tag">Framework design</span></div>'+
     '<div class="links"><a class="btn btn-read" href="projects/decision-gap/">Read the full story <span class="arr">&rarr;</span></a><a class="btn btn-ghost" href="https://selar.com/7948834os2" target="_blank" rel="noopener">See the Playbook &nearr;</a><a class="btn btn-sky" href="#contact">Find my gap <span class="arr">&rarr;</span></a></div></div></div>';
+  var gsc = $("#stage .gs"); if(gsc){ gsc.innerHTML = ""; gsc.className = "gs"; if(window.gapStory) window.gapStory(); }
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ $$(".gbar i").forEach(function(b){ b.style.transform = "scaleX("+(b.dataset.w/51)+")"; }); }); });
 }
 $$("#tabs .tab").forEach(function(t){ t.addEventListener("click", function(){ showP(t.dataset.p); }); });
@@ -1392,7 +1395,7 @@ window.addEventListener("scroll", manScroll, {passive:true}); manScroll();
 
 /* ---------- Reveal ---------- */
 var bo = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); bo.unobserve(e.target); } }); },{threshold:.35});
-bo.observe($("#gapArt svg"));
+var gapSvg = $("#gapArt svg"); if(gapSvg) bo.observe(gapSvg);
 var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12});
 $$(".rv").forEach(function(el,i){ if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in"); else { el.style.transitionDelay = ((i%4)*70)+"ms"; io.observe(el); } });
 

@@ -1,0 +1,43 @@
+/* Decision Gap bridge story (assets/js/gap-story.js) */
+.gs{position:relative;background:#141821;color:#fff}
+.gs-svg{display:block;width:100%;height:auto}
+.gs-cliff{fill:#232A38}
+.gs-void{fill:#0B0D12}
+.gs-water{stroke:#2A3140;stroke-width:2;stroke-linecap:round;stroke-dasharray:28 18}
+.gs-rail{stroke:#3A4355;stroke-width:3;fill:none;stroke-linecap:round}
+.gs-post{stroke:#3A4355;stroke-width:3}
+.gs-plank{fill:#CFE8FC}
+.gs-hole{fill:#0B0D12;stroke:#7CC4FA;stroke-width:2;stroke-dasharray:5 4}
+.gs-fill{fill:#2A9DF4;opacity:0}
+.gs-pct{font-family:Archivo,Roboto,system-ui,sans-serif;font-weight:800;font-stretch:112%;font-size:46px;fill:#5B6578;transition:fill .3s}
+.gs-pct.lit{fill:#fff}
+.gs-pct.hot.lit,.gs-pct.hot{fill:#7CC4FA}
+.gs-name{font-family:Archivo,Roboto,system-ui,sans-serif;font-weight:700;font-size:23px;fill:#C9D1DE}
+.gs-mono{font-family:"Roboto Mono",ui-monospace,monospace;font-size:16px;letter-spacing:.12em;fill:#8B95A7}
+.gs-end{font-family:Archivo,Roboto,system-ui,sans-serif;font-weight:800;font-size:28px;fill:#7CC4FA;opacity:0}
+.gs-bubble{opacity:0}
+.gs-bubble rect,.gs-bubble path{fill:#fff}
+.gs-bubble text{font-family:Archivo,Roboto,system-ui,sans-serif;font-weight:800;font-size:28px;fill:#0B0D12}
+.gs-torso,.gs-head{fill:#fff}
+.gs-leg{stroke:#fff;stroke-width:7;stroke-linecap:round;fill:none}
+.gs-q{font-family:Archivo,Roboto,system-ui,sans-serif;font-weight:900;font-size:30px;fill:#7CC4FA;opacity:0}
+.gs-pole{stroke:#CFE8FC;stroke-width:4;stroke-linecap:round}
+.gs-pennant{fill:#2A9DF4}
+.gs-replay{display:block;margin:0 14px 12px auto;font:600 .8rem/1 Roboto,system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.08);border:1px solid #3A4355;border-radius:999px;padding:8px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.gs.done .gs-replay{opacity:1;pointer-events:auto}
+.gs-replay:hover{background:rgba(255,255,255,.16)}
+.gs-replay:focus-visible{outline:2px solid #7CC4FA;outline-offset:2px;opacity:1;pointer-events:auto}
+.gs.big .gs-name,.gs.big .gs-mono{display:none}
+.gs.big .gs-pct{font-size:54px}
+.gs.big .gs-bubble text{font-size:42px}
+.gs.big .gs-end{font-size:44px}
+.gs.big.done .gs-replay{opacity:1}
+.gs.big .gs-q{display:none}
+.gs-names{display:none;list-style:none;margin:0;padding:4px 18px 8px}
+.gs.big .gs-names{display:block}
+.gs-names li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #2A3140;font:700 .95rem/1.2 Roboto,system-ui,sans-serif;color:#fff}
+.gs-names li:first-child{border-top:0}
+.gs-names b{font-family:"Roboto Mono",ui-monospace,monospace;font-weight:500}
+.gs-names li.hot b{color:#7CC4FA}
+.gs-case{margin:8px 0 28px;border:1px solid #2A3140;border-radius:16px;overflow:hidden;background:#141821}
+.gs-case figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #2A3140;font:500 .72rem/1.4 "Roboto Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8B95A7}

@@ -221,3 +221,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pre .funnel .bar{transform:none}html{scroll-behavior:auto}}
 @media print{.nav,.rail,.cta .acts,.next{display:none}.c-body{grid-template-columns:1fr}}
 [data-theme="dark"] .flow div.hl{background:#0B6FC4;border-color:#0B6FC4}
+.testi{margin:26px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.testi img{width:100%;height:auto;border-radius:10px}
+.testi figcaption{margin-top:12px;display:grid;gap:2px;font-size:.92rem}
+.testi figcaption span{color:var(--muted)}
