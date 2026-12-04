@@ -576,7 +576,9 @@ body.locked{overflow:hidden}
 [data-theme="dark"] .terms-grid div{background:var(--surface)}
 [data-theme="dark"] .process div{border-top-color:var(--text)}
 [data-theme="dark"] .pay-card{background:#07090D;border:1px solid #2A3140}
-#showcase + .gap{border-top:1px solid #2A3140}
+#work + .gap{border-top:1px solid #2A3140}
+.links .btn-read{background:#fff;color:#0B0D12}
+.links .btn-read:hover{background:var(--sky-light)}
 @media (max-width:350px){.hero h1{font-size:1.7rem}}
 /* HERO TYPER */
 .typer{display:grid;margin:0 0 22px;font-family:var(--f-mono);font-size:clamp(1rem,1.5vw,1.2rem);font-weight:500;color:var(--deep);line-height:1.45}
@@ -760,18 +762,12 @@ footer{border-top:1px solid var(--line-dark);margin-top:96px;padding-top:28px;di
   </div>
 </header>
 
-<section class="band" id="work">
+<section class="dark band" id="work" aria-label="Selected work">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Selected work</p><h2>Builds, not just dashboards.</h2></div>
-      <p class="lede">Every project below shows the problem, what I built, and what came out of it. Open one to see it working.</p>
+      <p class="lede">Pick a project to see it working. Try the demos right here, or open the full story for the thinking, the data and the results.</p>
     </div>
-    <div class="projects" id="projList"></div>
-  </div>
-</section>
-
-<section class="dark band" id="showcase" aria-label="Project showcase">
-  <div class="wrap">
     <div class="tabs" role="tablist" aria-label="Projects" id="tabs"></div>
     <div class="stage" id="stage" role="tabpanel"></div>
     <div class="earlier rv" style="margin-top:56px">
@@ -1302,12 +1298,6 @@ var P = [
 ];
 
 var CASE = {shopboss:"shopboss",cms:"checkmystocks",myfin:"myfin",dgm:"decision-gap",movie:"movie-roi",alpha:"west-africa-strategy",unicorn:"unicorn-valuation"}; /* full story pages in projects/ */
-$("#projList").innerHTML = P.map(function(p,i){
-  return '<a class="proj rv" href="projects/'+CASE[p.id]+'/" data-p="'+p.id+'"><span class="idx">'+String(i+1).padStart(2,"0")+'</span>'+
-    '<div><h3>'+p.name+'</h3><dl class="pbo"><div><dt>Problem</dt><dd>'+p.prob+'</dd></div><div><dt>What I built</dt><dd>'+p.built+'</dd></div><div><dt>Outcome</dt><dd>'+p.out+'</dd></div></dl></div>'+
-    '<div class="tags"><span class="status"><i></i>'+p.status+'</span>'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'+
-    '<span class="go" aria-hidden="true">&rarr;</span></a>';
-}).join("");
 $("#tabs").innerHTML = P.map(function(p){ return '<button class="tab" role="tab" type="button" aria-selected="false" aria-controls="stage" data-p="'+p.id+'">'+p.name.replace("What makes movies successful?","Movie ROI").replace("West Africa expansion strategy","West Africa strategy").replace("Unicorn valuation investigation","Unicorn report").replace("The Decision Gap Model","Decision Gap Model")+'</button>'; }).join("");
 
 function mediaHTML(m){
@@ -1329,7 +1319,7 @@ function showP(id){
     '<div class="info"><span class="status"><i></i>'+p.status+'</span><h3 class="h3">'+(p.logo?'<img src="'+p.logo+'" alt="" width="40" height="40" style="display:inline-block;vertical-align:-6px;margin-right:12px;border-radius:10px">':'')+p.name+'</h3>'+
     '<dl><div><dt>The question</dt><dd>'+p.q+'</dd></div><div><dt>What I built</dt><dd>'+p.did+'</dd></div><div><dt>The outcome</dt><dd>'+p.out+'</dd></div></dl>'+
     '<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'+
-    '<div class="links"><a class="btn btn-ghost" href="projects/'+CASE[p.id]+'/">Read the full story <span class="arr">&rarr;</span></a>'+p.links.map(function(l){return '<a class="btn btn-ghost" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' &nearr;</a>'}).join("")+'<a class="btn btn-sky" href="#services">Build one for me <span class="arr">&rarr;</span></a></div></div></div>';
+    '<div class="links"><a class="btn btn-read" href="projects/'+CASE[p.id]+'/">Read the full story <span class="arr">&rarr;</span></a>'+p.links.map(function(l){return '<a class="btn btn-ghost" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' &nearr;</a>'}).join("")+'<a class="btn btn-sky" href="#services">Build one for me <span class="arr">&rarr;</span></a></div></div></div>';
   bindMedia(p); bindDemo();
   $$("[data-m]").forEach(function(b){ b.onclick = function(){ $$("[data-m]").forEach(function(x){x.classList.toggle("on",x===b)}); $("#mainMedia").innerHTML = mediaHTML(p.media[+b.dataset.m]); bindMedia(p); bindDemo(); }; });
 }
@@ -1352,7 +1342,7 @@ function renderDGM(){
     '<div><dt>What I did</dt><dd>Collected 131 unprompted questions from small business owners on Reddit and Quora, coded each one by theme, decision type and gap, and built a framework from the patterns.</dd></div>'+
     '<div><dt>What it produced</dt><dd>The Decision Gap series on LinkedIn, the Numbers Playbook course, and the way I scope every client build.</dd></div></dl>'+
     '<div class="tags"><span class="tag">Qualitative research</span><span class="tag">Data coding</span><span class="tag">Framework design</span></div>'+
-    '<div class="links"><a class="btn btn-ghost" href="projects/decision-gap/">Read the full story <span class="arr">&rarr;</span></a><a class="btn btn-ghost" href="https://selar.com/7948834os2" target="_blank" rel="noopener">See the Playbook &nearr;</a><a class="btn btn-sky" href="#contact">Find my gap <span class="arr">&rarr;</span></a></div></div></div>';
+    '<div class="links"><a class="btn btn-read" href="projects/decision-gap/">Read the full story <span class="arr">&rarr;</span></a><a class="btn btn-ghost" href="https://selar.com/7948834os2" target="_blank" rel="noopener">See the Playbook &nearr;</a><a class="btn btn-sky" href="#contact">Find my gap <span class="arr">&rarr;</span></a></div></div></div>';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ $$(".gbar i").forEach(function(b){ b.style.transform = "scaleX("+(b.dataset.w/51)+")"; }); }); });
 }
 $$("#tabs .tab").forEach(function(t){ t.addEventListener("click", function(){ showP(t.dataset.p); }); });
