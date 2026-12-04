@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Custom Business Build | Emmanuel James, The Data Guy</title>
+<meta name="description" content="Your own web app, built around how your business already runs. Sales, stock, money owed and expenses in one place, with the profit already worked out. From $999.">
+<link rel="canonical" href="https://codrjay.github.io/Myportfolio/custom-build/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codrjay.github.io/Myportfolio/custom-build/">
+<meta property="og:title" content="Custom Business Build | Emmanuel James, The Data Guy">
+<meta property="og:description" content="Your own web app, built around how your business already runs. From $999, 6 to 10 weeks, 30 days of support.">
+<meta property="og:image" content="https://codrjay.github.io/Myportfolio/assets/og/custom-build.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codrjay.github.io/Myportfolio/assets/og/custom-build.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>(function(){var t;try{t=localStorage.getItem("ej-theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../projects/case.css">
+<style>
+/* Offer page extras, same tokens as the case studies */
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.hero-acts .small{color:var(--muted);font-size:.92rem;margin:0}
+.got{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.got li{position:relative;padding-left:28px;line-height:1.5}
+.got li::before{content:"\2713";position:absolute;left:0;top:0;font-weight:700;color:var(--deep)}
+@media (max-width:700px){.got{grid-template-columns:1fr}}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.fit > div{padding:22px 22px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.fit > div.yes{background:var(--mist);border-color:transparent}
+.fit h3{font-size:1.1rem;margin-bottom:10px}
+.fit ul{margin:0;padding-left:18px}
+.fit li{margin:6px 0;line-height:1.5}
+@media (max-width:700px){.fit{grid-template-columns:1fr}}
+.flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.flow.four{grid-template-columns:1fr 1fr}.flow.four div{border:1px solid var(--line)!important;border-radius:0!important}}
+@media (max-width:640px){.flow.four{grid-template-columns:1fr}}
+.price{display:grid;grid-template-columns:auto 1fr;gap:18px 32px;align-items:start;padding:26px;border-radius:16px;background:var(--ink);color:#fff;margin:22px 0}
+.price .big{font-family:var(--f-display);font-weight:800;font-stretch:116%;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;letter-spacing:-.03em}
+.price .big small{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sky-light);margin-bottom:8px;font-weight:500}
+.price p{margin:0 0 8px;color:#D5DCE6}
+.price b{color:#fff}
+@media (max-width:640px){.price{grid-template-columns:1fr}}
+.qa details{border-top:1px solid var(--line);padding:16px 0}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--f-mono);color:var(--deep)}
+.qa details[open] summary::after{content:"\2212"}
+.qa details p{margin:10px 0 0;color:var(--muted)}
+</style>
+</head>
+<body data-slug="custom-build">
+<a class="skip" href="#main">Skip to the offer</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Emmanuel James, home">
+      <span class="mark"><img src="../assets/ej-mark-white.svg" alt="" width="24" height="24"></span>
+      <span><b>Emmanuel James</b><small>The Data Guy</small></span>
+    </a>
+    <a class="back" href="../#services">&larr; Services</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="btn btn-ink nav-cta" href="../book/?utm_source=portfolio&amp;utm_medium=offer-page&amp;utm_campaign=custom-build" data-build>Book a free call <span class="arr">&rarr;</span></a>
+  </div>
+</nav>
+<main id="main">
+<header class="c-hero wrap">
+  <div class="crumb mono"><span class="num">Main offer</span><span>Custom Business Build</span></div>
+  <h1>Your business, in <span class="q">one app</span> built around how you work.</h1>
+  <p class="sub">A web app made for your business. Sales, stock, money owed and expenses live in one place, your team logs in, and the profit is already worked out. No more rebuilding your numbers from notebooks and chats at month end.</p>
+  <div class="hero-acts">
+    <a class="btn btn-sky" href="../book/?utm_source=portfolio&amp;utm_medium=offer-page&amp;utm_campaign=custom-build" data-build>Book a free 30 minute call <span class="arr">&rarr;</span></a>
+    <p class="small">You leave the call with 3 things to fix first, in writing, whether we work together or not.</p>
+  </div>
+  <div class="facts"><div><span>Price</span><b>From $999</b></div><div><span>Time</span><b>6 to 10 weeks</b></div><div><span>Format</span><b>Web app, opened in a browser on phone or computer</b></div><div><span>After launch</span><b>30 days of support and a monthly insight review</b></div></div>
+</header>
+<figure class="c-media wrap"><div class="frame"><video src="../demos/shopboss/assets/shopboss-tour.mp4" poster="../demos/shopboss/assets/shopboss-tour-poster.jpg" muted loop playsinline controls preload="metadata" data-auto aria-label="ShopBoss walkthrough, an example of a business app"></video></div><figcaption>An example of what a build can look like: ShopBoss, the app I built for my own business. Sample data only. Your app is shaped around your business, not copied from this one. <a href="../projects/shopboss/">Read the ShopBoss story</a>.</figcaption></figure>
+<div class="wrap c-body">
+  <aside class="rail" aria-label="Contents">
+    <p class="mono" style="color:var(--muted);margin:0 0 12px">On this page</p>
+    <ol><li><a href="#get"><span>01</span>What you get</a></li><li><a href="#fit"><span>02</span>Is it for you?</a></li><li><a href="#yours"><span>03</span>Built around you</a></li><li><a href="#how"><span>04</span>How it works</a></li><li><a href="#price"><span>05</span>Price and terms</a></li><li><a href="#questions"><span>06</span>Questions</a></li></ol>
+    <div class="rail-cta"><p>Not sure an app is right yet? That is what the free call is for.</p><a class="btn btn-sky" href="../book/?utm_source=portfolio&amp;utm_medium=offer-page&amp;utm_campaign=custom-build" data-build>Book a free call <span class="arr">&rarr;</span></a></div>
+  </aside>
+  <article>
+    <section class="chap" id="get"><div class="k mono"><b>01</b>What you get</div><h2>Everything your team records, in one place.</h2>
+      <p class="lead">Every item below is included in the price. Nothing is hidden in the small print.</p>
+      <ul class="got">
+        <li>A process mapping session before anything is built</li>
+        <li>A custom web app your team opens in the browser</li>
+        <li>Sales, every one recorded with the profit worked out</li>
+        <li>Stock in and out, a running balance and a reorder level for each product</li>
+        <li>Credits: who owes you, part payments and the balance per customer</li>
+        <li>Expenses and invoices in the same place as sales</li>
+        <li>Customer records, so you know who buys and who owes</li>
+        <li>A dashboard with revenue, profit, expenses and money owed</li>
+        <li>Admin and staff logins. Staff see only what you allow</li>
+        <li>Your business data kept separate from every other business</li>
+        <li>Your existing records loaded in from your Excel sheets or notes</li>
+        <li>An optional AI assistant that only explains totals the app has already checked, and never sends customer names</li>
+        <li>Training for you and your team</li>
+        <li>30 days of support after launch, and a monthly insight review</li>
+      </ul>
+    </section>
+    <section class="chap" id="fit"><div class="k mono"><b>02</b>Is it for you?</div><h2>Who this is for, and who it is not for.</h2>
+      <div class="fit">
+        <div class="yes"><h3>For you if</h3><ul><li>Your staff record sales, stock, jobs or bookings every day.</li><li>Your records live in notebooks, WhatsApp chats and spreadsheets.</li><li>You cannot see profit, stock or who owes you without asking someone.</li><li>You are growing and afraid of losing track of money and stock.</li></ul></div>
+        <div><h3>Not for you if</h3><ul><li>You are still testing your first product.</li><li>You make a handful of sales a week. One tracker is enough, and I will tell you so.</li><li>You want an app in the app stores. This is a web app that works in any browser.</li><li>You want a dashboard only, with no daily recording. The Decision Dashboard fits that better.</li></ul></div>
+      </div>
+    </section>
+    <section class="chap" id="yours"><div class="k mono"><b>03</b>Built around you</div><h2>Your app follows your business. Not the other way round.</h2>
+      <p>The process mapping session decides what your app tracks. A few examples of how that can look:</p>
+      <div class="table-wrap"><table><thead><tr><th>Business</th><th>What the app could track</th><th>The question it answers</th></tr></thead><tbody>
+        <tr><td>Travel agency</td><td>Bookings, ticket profit, money owed by clients</td><td>Which bookings made money, and who still owes?</td></tr>
+        <tr><td>Shop or distributor</td><td>Sales, stock, reorder levels, credits</td><td>What did I make today, and what is running low?</td></tr>
+        <tr><td>Restaurant or food chain</td><td>Sales by branch, ingredient costs, waste</td><td>Which branch pays for the others?</td></tr>
+        <tr><td>Salon, clinic or tailor</td><td>Jobs or bookings, staff, payments</td><td>How much did each staff member and service bring in?</td></tr>
+      </tbody></table></div>
+      <p class="note">Examples of fit, not a list of past projects.</p>
+    </section>
+    <section class="chap" id="how"><div class="k mono"><b>04</b>How it works</div><h2>Four steps, and you see it before you pay in full.</h2>
+      <div class="flow four rv">
+        <div class="hl"><span>Step 1</span><b>Free 30 minute call</b><p>You tell me what is going on. I ask three questions. You get 3 things to fix first, in writing.</p></div>
+        <div><span>Step 2</span><b>Process mapping</b><p>We map how sales, stock and payments move through your business today.</p></div>
+        <div><span>Step 3</span><b>Proposal review call</b><p>We go through the scope and price together. I never send a cold quote.</p></div>
+        <div><span>Step 4</span><b>Build, launch, support</b><p>Built in stages with check-ins. Then training and 30 days of support.</p></div>
+      </div>
+    </section>
+    <section class="chap" id="price"><div class="k mono"><b>05</b>Price and terms</div><h2>Clear price. Clear terms.</h2>
+      <div class="price">
+        <div class="big"><small>Custom Business Build</small>From $999</div>
+        <div>
+          <p><b>The final price depends on scope:</b> how many areas the app covers, how many branches and staff logins, and how many old records we load in. You see the exact price on the proposal review call, before anything starts.</p>
+          <p><b>Payment:</b> 70% to start, 30% at launch.</p>
+          <p><b>Paid add-ons:</b> the full sign-in security set (email confirmation, password reset, login limits, automatic logout, two step verification) and data backups, because the database host charges for backups.</p>
+        </div>
+      </div>
+      <p>Not ready for a full app? The <a href="../#services">Decision Dashboard (from $279) and Quick Win tracker (from $79)</a> are smaller first steps.</p>
+    </section>
+    <section class="chap qa" id="questions"><div class="k mono"><b>06</b>Questions</div><h2>Before you book.</h2>
+      <details><summary>Is this a mobile app?</summary><p>It is a web app. You and your team open it in the browser on a phone or a computer. There is nothing to download from an app store.</p></details>
+      <details><summary>Can you bring in my old records?</summary><p>Yes. Loading your existing records from Excel sheets or notes is included.</p></details>
+      <details><summary>Do I have to use the AI assistant?</summary><p>No, it is optional. If you use it, the app does every calculation and the assistant only explains totals the app has already checked. It never sends customer names.</p></details>
+      <details><summary>What if I do not need an app?</summary><p>Then I will tell you on the free call. Many businesses should start with one tracker, and that is a fine place to start.</p></details>
+      <details><summary>What happens after the 30 days of support?</summary><p>You keep using the app. Any further support or changes after that are agreed separately, before any work starts.</p></details>
+    </section>
+  </article>
+</div>
+<section class="cta" aria-label="Book a free call">
+  <div class="wrap">
+    <div><span class="mono">Next step</span><h2>See if a Custom Business Build fits your business.</h2><p>Book a free 30 minute call. You leave with 3 things to fix first, in writing, whether we work together or not.</p></div>
+    <div class="acts"><a class="btn btn-sky" href="../book/?utm_source=portfolio&amp;utm_medium=offer-page&amp;utm_campaign=custom-build" data-build>Book a free 30 minute call <span class="arr">&rarr;</span></a><p class="small">No payment until we agree the scope.</p></div>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap"><span>&copy; <span id="yr">2026</span> Emmanuel James &middot; The Data Guy</span><span><a href="../#contact">Contact</a> &middot; <a href="../projects/">Case studies</a></span></div></footer>
+<script src="../projects/case.js" defer></script>
+</body>
+</html>

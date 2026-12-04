@@ -6,10 +6,22 @@
 <title>Emmanuel James, The Data Guy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Emmanuel James, The Data Guy. Business intelligence analyst and builder. Dashboards, tools and apps that show business owners where money is made, where it leaks, and what to do next.">
+<link rel="canonical" href="https://codrjay.github.io/Myportfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codrjay.github.io/Myportfolio/">
+<meta property="og:title" content="Emmanuel James, The Data Guy">
+<meta property="og:description" content="Clear numbers. Clear decisions. Dashboards, business apps, tools and playbooks for business owners.">
+<meta property="og:image" content="https://codrjay.github.io/Myportfolio/assets/og/portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Emmanuel James, The Data Guy. Clear numbers. Clear decisions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codrjay.github.io/Myportfolio/assets/og/portfolio.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){var t;try{t=localStorage.getItem("ej-theme")}catch(e){}if(t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<script src="assets/js/site-errors.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -415,6 +427,33 @@ body.locked{overflow:hidden}
 .k-stall{background:var(--sky)}
 @media (max-width:620px){.dg-key{display:block}.bridge .dg-mono,.bridge .dg-h{display:none}.bridge .dg-num{font-size:30px}.dg-art figcaption{font-size:.7rem}}
 .dg .dg-art{margin:0;border-radius:14px}
+/* Five decision stages (replaces the four-layer bridge, 4 Dec 2026) */
+.bridge .dp-bar{fill:#3A4355;transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease)}
+.bridge .dp-bar.hot{fill:var(--sky)}
+.bridge.on .dp-bar{transform:none}
+.bridge .dp-val{font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:34px;fill:#fff;opacity:0;transition:opacity .5s .9s}
+.bridge .dp-val.hot{fill:var(--sky-light)}
+.bridge.on .dp-val{opacity:1}
+.bridge .dp-node{fill:var(--ink-2);stroke:#7CC4FA;stroke-width:2.5}
+.bridge .dp-node.hot{fill:var(--sky);stroke:var(--sky)}
+.bridge .dp-name{font-family:var(--f-display);font-weight:800;font-size:25px;fill:#fff}
+.dp-list{display:none;list-style:none;margin:0;padding:22px 18px 6px}
+.dp-list li{display:grid;grid-template-columns:104px 1fr 40px;gap:12px;align-items:center;padding:7px 0;color:#fff;font-weight:700;font-size:.95rem}
+.dp-list i{height:12px;border-radius:6px;background:#2A3140;position:relative;overflow:hidden}
+.dp-list i::after{content:'';position:absolute;inset:0;width:var(--w);min-width:4px;background:#3A4355;border-radius:6px}
+.dp-list li.hot i::after{background:var(--sky)}
+.dp-list b{font-family:var(--f-mono);text-align:right;font-weight:500}
+.dp-list li.hot b{color:var(--sky-light)}
+.step .stall{display:block;margin:6px 0 0}
+@media (max-width:620px){#gapArt .bridge,.dg-art .bridge:has(.dp-bar){display:none}.dp-list{display:block}}
+.steps.steps-5{grid-template-columns:repeat(5,1fr)}
+.step .step-v{display:block;margin-top:14px;font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;color:var(--sky-light)}
+.gap-more{margin-top:28px}
+.gap-more a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--sky);padding-bottom:3px}
+@media (max-width:1100px){.steps.steps-5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.steps.steps-5{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps.steps-5{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bridge .dp-bar{transform:none;transition:none}.bridge .dp-val{opacity:1;transition:none}}
 .bridge{display:block;width:100%;height:auto}
 .bridge .dg-mono{font-family:var(--f-mono);font-size:17px;letter-spacing:.12em}
 .bridge .dg-dim{fill:var(--muted-dark)}
@@ -752,13 +791,15 @@ footer{border-top:1px solid var(--line-dark);margin-top:96px;padding-top:28px;di
     <p class="eyebrow">My thought process</p>
     <h2>The answers are already in your data.</h2>
     <p class="manifesto">Most owners never see them, so cash stays tight and they are stuck, unsure what to do next. That space is the Decision Gap. Business intelligence is the bridge, and I build it from the data you already have.</p>
-    <figure class="dg-art rv" id="gapArt"><svg class="bridge" viewBox="0 0 1000 540" role="img" aria-labelledby="dgmT dgmD" xmlns="http://www.w3.org/2000/svg"><title id="dgmT">The Decision Gap Model</title><desc id="dgmD">A bridge crosses the gap between the business owner and the decision. Its four planks are the four layers: what is happening, why, what it means, and what to do. Business intelligence is the cable that holds the bridge up. Planks two and three are where most of the 131 questions stalled.</desc><defs><pattern id="dgDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#2A3140"/></pattern><linearGradient id="dgPit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141821"/><stop offset="1" stop-color="#05070A"/></linearGradient><linearGradient id="dgRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2330"/><stop offset="1" stop-color="#11151D"/></linearGradient></defs><rect width="1000" height="540" fill="url(#dgDots)"/><path d="M232 262 L768 222 L768 540 L232 540Z" fill="url(#dgPit)"/><line class="dg-depth" x1="252" y1="330" x2="748" y2="330" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="1.00"/><line class="dg-depth" x1="252" y1="354" x2="748" y2="354" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.91"/><line class="dg-depth" x1="252" y1="378" x2="748" y2="378" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.82"/><line class="dg-depth" x1="252" y1="402" x2="748" y2="402" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.73"/><line class="dg-depth" x1="252" y1="426" x2="748" y2="426" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.64"/><line class="dg-depth" x1="252" y1="450" x2="748" y2="450" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.55"/><line class="dg-depth" x1="252" y1="474" x2="748" y2="474" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.46"/><line class="dg-depth" x1="252" y1="498" x2="748" y2="498" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.37"/><line class="dg-depth" x1="252" y1="522" x2="748" y2="522" stroke="#1D2330" stroke-width="1" stroke-dasharray="2 10" opacity="0.28"/><text x="500" y="492" text-anchor="middle" class="dg-gap">THE GAP</text><text x="500" y="522" text-anchor="middle" class="dg-mono dg-dim">FEAR, ASSUMPTIONS, GUESSWORK</text><path d="M0 262 H232 L246 314 L226 382 L252 452 L236 540 H0Z" fill="url(#dgRock)" stroke="#2A3140"/><path d="M1000 222 H768 L756 286 L776 352 L750 432 L764 540 H1000Z" fill="url(#dgRock)" stroke="#2A3140"/><line x1="20" y1="302" x2="202" y2="302" stroke="#2A3140" stroke-dasharray="40 10"/><line x1="20" y1="336" x2="202" y2="336" stroke="#2A3140" stroke-dasharray="18 8"/><line x1="20" y1="370" x2="202" y2="370" stroke="#2A3140" stroke-dasharray="40 10"/><line x1="20" y1="404" x2="202" y2="404" stroke="#2A3140" stroke-dasharray="18 8"/><line x1="20" y1="438" x2="202" y2="438" stroke="#2A3140" stroke-dasharray="40 10"/><line x1="798" y1="262" x2="980" y2="262" stroke="#2A3140"/><line x1="798" y1="296" x2="980" y2="296" stroke="#2A3140"/><line x1="798" y1="330" x2="980" y2="330" stroke="#2A3140"/><line x1="798" y1="364" x2="980" y2="364" stroke="#2A3140"/><line x1="798" y1="398" x2="980" y2="398" stroke="#2A3140"/><line x1="798" y1="432" x2="980" y2="432" stroke="#2A3140"/><text x="26" y="358" class="dg-h">THE OWNER</text><text x="26" y="386" class="dg-mono dg-dim">DECIDING BLIND</text><text x="974" y="322" text-anchor="end" class="dg-h">THE DECISION</text><text x="974" y="350" text-anchor="end" class="dg-mono dg-dim">CONFIDENT, OWNED</text><rect x="324" y="96" width="12" height="308.6865671641791" rx="2" fill="#2A3140"/><rect x="324" y="96" width="12" height="308.6865671641791" rx="2" class="dg-tower"/><rect x="664" y="64" width="12" height="315.3134328358209" rx="2" fill="#2A3140"/><rect x="664" y="64" width="12" height="315.3134328358209" rx="2" class="dg-tower"/><path d="M70 262 L330 96" class="dg-cable" pathLength="1"/><path id="dgSpan" d="M330 96 Q500 332.0 670 64" class="dg-cable" pathLength="1"/><path d="M670 64 L930 222" class="dg-cable" pathLength="1"/><line x1="354.3" y1="127.1" x2="354.3" y2="251.9" class="dg-hang" style="transition-delay:0.94s"/><line x1="378.6" y1="153.1" x2="378.6" y2="250.1" class="dg-hang" style="transition-delay:0.98s"/><line x1="402.9" y1="174.0" x2="402.9" y2="248.2" class="dg-hang" style="transition-delay:1.02s"/><line x1="427.1" y1="189.7" x2="427.1" y2="246.4" class="dg-hang" style="transition-delay:1.06s"/><line x1="451.4" y1="200.3" x2="451.4" y2="244.6" class="dg-hang" style="transition-delay:1.10s"/><line x1="475.7" y1="205.7" x2="475.7" y2="242.8" class="dg-hang" style="transition-delay:1.14s"/><line x1="500.0" y1="206.0" x2="500.0" y2="241.0" class="dg-hang" style="transition-delay:1.18s"/><line x1="524.3" y1="201.1" x2="524.3" y2="239.2" class="dg-hang" style="transition-delay:1.22s"/><line x1="548.6" y1="191.1" x2="548.6" y2="237.4" class="dg-hang" style="transition-delay:1.26s"/><line x1="572.9" y1="176.0" x2="572.9" y2="235.6" class="dg-hang" style="transition-delay:1.30s"/><line x1="597.1" y1="155.7" x2="597.1" y2="233.8" class="dg-hang" style="transition-delay:1.34s"/><line x1="621.4" y1="130.3" x2="621.4" y2="231.9" class="dg-hang" style="transition-delay:1.38s"/><line x1="645.7" y1="99.7" x2="645.7" y2="230.1" class="dg-hang" style="transition-delay:1.42s"/><text class="dg-mono dg-bi" dy="-12"><textPath href="#dgSpan" startOffset="50%" text-anchor="middle">BUSINESS INTELLIGENCE</textPath></text><polygon points="235.0,261.8 363.0,252.2 363.0,268.2 235.0,277.8" class="pk done" style="transition-delay:1.20s"/><text x="299.0" y="241.0" text-anchor="middle" class="dg-num">01</text><text x="299.0" y="299.0" text-anchor="middle" class="dg-mono dg-lbl">WHAT</text><polygon points="369.0,251.8 497.0,242.2 497.0,258.2 369.0,267.8" class="pk todo" style="transition-delay:1.55s"/><text x="433.0" y="231.0" text-anchor="middle" class="dg-num">02</text><text x="433.0" y="289.0" text-anchor="middle" class="dg-mono dg-lbl">WHY</text><polygon points="503.0,241.8 631.0,232.2 631.0,248.2 503.0,257.8" class="pk todo" style="transition-delay:1.90s"/><text x="567.0" y="221.0" text-anchor="middle" class="dg-num">03</text><text x="567.0" y="279.0" text-anchor="middle" class="dg-mono dg-lbl">MEANING</text><polygon points="637.0,231.8 765.0,222.2 765.0,238.2 637.0,247.8" class="pk todo" style="transition-delay:2.25s"/><text x="701.0" y="211.0" text-anchor="middle" class="dg-num">04</text><text x="701.0" y="269.0" text-anchor="middle" class="dg-mono dg-lbl">ACTION</text><circle cx="232" cy="262" r="7" fill="#fff"/><circle cx="768" cy="222" r="7" fill="#2A9DF4"/><circle cx="768" cy="222" r="14" class="dg-pulse"/><path d="M372.0 296.0 V306.0 H628.0 V296.0 M500 306.0 V332.0" class="dg-brk"/><text x="500" y="358.0" text-anchor="middle" class="dg-mono dg-warn">MOST OF THE 131 QUESTIONS STALLED HERE</text></svg><ul class="dg-key"><li><i class="k-own"></i>Left: the owner, deciding blind</li><li><i class="k-dec"></i>Right: the decision, made with confidence</li><li><i class="k-bi"></i>The cable: business intelligence holds the bridge up</li><li><i class="k-stall"></i>Planks 02 and 03: where most of the 131 questions stalled</li></ul><figcaption><span>The Decision Gap Model</span><span>Built from 131 real owner questions</span></figcaption></figure>
-    <div class="steps">
-      <div class="step rv"><span class="mono">Layer 01</span><h3>What is happening?</h3><p>Revenue, profit, costs and cash in one honest view, with no vanity numbers.</p></div>
-      <div class="step rv"><span class="mono">Layer 02 <em class="stall">Where most owners stall</em></span><h3>Why is it happening?</h3><p>Root cause, not guesswork. Which product, customer or cost is driving the number.</p></div>
-      <div class="step rv"><span class="mono">Layer 03 <em class="stall">Where most owners stall</em></span><h3>What does it mean?</h3><p>Translated into money made, money saved, profit protected or cash released.</p></div>
-      <div class="step rv"><span class="mono">Layer 04</span><h3>What should we do?</h3><p>A clear next move, in plain language, that the whole team can act on.</p></div>
+    <figure class="dg-art rv" id="gapArt"><svg class="bridge" viewBox="0 0 1000 440" role="img" aria-labelledby="dgmT dgmD" xmlns="http://www.w3.org/2000/svg"><title id="dgmT">The Decision Gap Model: five decision stages</title><desc id="dgmD">Every owner question sits at one of five decision stages: Sense, Interpret, Decide, Act and Communicate. Share of the 131 questions at each stage: Sense 47 percent, Interpret 6, Decide 34, Act 2, Communicate 11. Sense and Decide together hold 81 percent.</desc><text x="40" y="52" class="dg-mono dg-dim">WHERE THE 131 QUESTIONS GOT STUCK</text><text x="960" y="52" text-anchor="end" class="dg-mono dg-dim">SHARE OF QUESTIONS</text><line x1="40" y1="318" x2="960" y2="318" stroke="#2A3140" stroke-width="1.5"/><rect x="48" y="122.0" width="104" height="196.0" rx="6" class="dp-bar hot" style="transition-delay:0.15s"/><text x="100" y="106.0" text-anchor="middle" class="dp-val hot">47%</text><rect x="248" y="293.0" width="104" height="25.0" rx="6" class="dp-bar" style="transition-delay:0.27s"/><text x="300" y="277.0" text-anchor="middle" class="dp-val">6%</text><rect x="448" y="176.2" width="104" height="141.8" rx="6" class="dp-bar hot" style="transition-delay:0.39s"/><text x="500" y="160.2" text-anchor="middle" class="dp-val hot">34%</text><rect x="648" y="309.7" width="104" height="8.3" rx="6" class="dp-bar" style="transition-delay:0.51s"/><text x="700" y="293.7" text-anchor="middle" class="dp-val">2%</text><rect x="848" y="272.1" width="104" height="45.9" rx="6" class="dp-bar" style="transition-delay:0.63s"/><text x="900" y="256.1" text-anchor="middle" class="dp-val">11%</text><path d="M60 372 H940" class="dg-cable" pathLength="1"/><path d="M928 362 L944 372 L928 382" fill="none" stroke="#7CC4FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="372" r="9" class="dp-node hot"/><text x="100" y="414" text-anchor="middle" class="dp-name">Sense</text><circle cx="300" cy="372" r="9" class="dp-node"/><text x="300" y="414" text-anchor="middle" class="dp-name">Interpret</text><circle cx="500" cy="372" r="9" class="dp-node hot"/><text x="500" y="414" text-anchor="middle" class="dp-name">Decide</text><circle cx="700" cy="372" r="9" class="dp-node"/><text x="700" y="414" text-anchor="middle" class="dp-name">Act</text><circle cx="900" cy="372" r="9" class="dp-node"/><text x="900" y="414" text-anchor="middle" class="dp-name">Communicate</text></svg><ol class="dp-list"><li class="hot"><span>Sense</span><i style="--w:100%"></i><b>47%</b></li><li class=""><span>Interpret</span><i style="--w:13%"></i><b>6%</b></li><li class="hot"><span>Decide</span><i style="--w:72%"></i><b>34%</b></li><li class=""><span>Act</span><i style="--w:4%"></i><b>2%</b></li><li class=""><span>Communicate</span><i style="--w:23%"></i><b>11%</b></li></ol><ul class="dg-key"><li><i class="k-dec"></i>Blue: Sense and Decide, where 81% of the questions stalled</li><li><i style="background:#3A4355"></i>Grey: the other three stages</li></ul><figcaption><span>The Decision Gap Model</span><span>131 real owner questions, Reddit and Quora</span></figcaption></figure>
+    <div class="steps steps-5">
+      <div class="step rv"><span class="mono">Stage 01 &middot; Sense <em class="stall">Most owners stall here</em></span><h3>What is going on?</h3><p>Sales, costs, cash and stock in one honest view, so you can see your situation clearly.</p><b class="step-v">47% of questions</b></div>
+      <div class="step rv"><span class="mono">Stage 02 &middot; Interpret</span><h3>What does it mean?</h3><p>Turning the numbers into meaning: money made, money leaking, or cash tied up.</p><b class="step-v">6% of questions</b></div>
+      <div class="step rv"><span class="mono">Stage 03 &middot; Decide <em class="stall">Most owners stall here</em></span><h3>What should I do?</h3><p>Choosing a path with your own numbers behind it, not a stranger&rsquo;s opinion.</p><b class="step-v">34% of questions</b></div>
+      <div class="step rv"><span class="mono">Stage 04 &middot; Act</span><h3>How do I carry it out?</h3><p>A clear next move, in plain language, that you and your team can carry out.</p><b class="step-v">2% of questions</b></div>
+      <div class="step rv"><span class="mono">Stage 05 &middot; Communicate</span><h3>How do I explain it?</h3><p>Explaining a price or a change to customers with confidence.</p><b class="step-v">11% of questions</b></div>
     </div>
+    <p class="gap-more"><a href="projects/decision-gap/">How I built this model from 131 questions <span class="arr">&rarr;</span></a></p>
   </div>
 </section>
 
@@ -992,7 +1033,8 @@ document.addEventListener("DOMContentLoaded",function(){ document.querySelectorA
    Stars: add stars:5 (1 to 5) to a line ONLY when that client really gave that rating. No stars field, no stars shown.
    A card with an empty name or company stays hidden, and the whole section hides if no card is ready. */
 var TESTI = [
-  {img:"assets/testimonial-1.webp", name:"Elizabeth Adesola", stars:5, role:"CEO and Founder", company:"Capstone Travels and Tours Limited", alt:"WhatsApp message from a client saying working with me has been seamless and impactful, and that the apps were well tailored to their accounting needs."}
+  {img:"assets/testimonial-1.webp", name:"Elizabeth Adesola", stars:5, role:"CEO and Founder", company:"Capstone Travels and Tours Limited", alt:"WhatsApp message from a client saying working with me has been seamless and impactful, and that the apps were well tailored to their accounting needs."},
+  {img:"assets/testimonial-2.webp", name:"Chidinma Philip", stars:5, role:"Founder", company:"Golden Crisp Foods", alt:"WhatsApp message from a ShopBoss user saying it helps them track loyal customers, understand their numbers, track profits, expenses and sales, and that it tells them what to restock and which credit is overdue."}
 ];
 (function(){
   var ok = TESTI.filter(function(t){ return t.img && t.name && t.company; });
@@ -1062,7 +1104,7 @@ var SHOP = [
    how:[["Step 1","Discovery call and a look at your current records"],["Step 2","Clean up and connect your data"],["Step 3","Build the dashboard and review it together"],["Step 4","Training, handover and a 30 day check in"]],
    facts:[["Timeline", "3 to 5 weeks"], ["Dashboard", "Power BI or web, your choice"], ["Data", "2 to 3 Excel or Google Sheets trackers"], ["Automation", "Scheduled refresh, emailed reports"], ["Training", "Included"], ["Follow up", "30 day check in"]],
    result:"Monthly decisions based on real profit, not just sales."},
-  {id:"full-build", tools:["Supabase", "JavaScript"], for:"Business owner who cannot get one true view of sales, stock, credits and expenses across the team, and is afraid of losing track of money and stock as the business grows.", pain:"Replaces notebooks, chats and spreadsheets with one app your team logs into, so the numbers are in one place.", time:"6 to 10 weeks", hook:["Sales, stock, credits, expenses, invoices and customers in one web app", "Admin and staff logins, so staff only see what you allow", "Your old records loaded in, your team trained, 30 days of support and a monthly review"], cat:"build", name:"Full Business Build", usd:999, from:true,
+  {id:"full-build", tools:["Supabase", "JavaScript"], for:"Business owner who cannot get one true view of sales, stock, credits and expenses across the team, and is afraid of losing track of money and stock as the business grows.", pain:"Replaces notebooks, chats and spreadsheets with one app your team logs into, so the numbers are in one place.", time:"6 to 10 weeks", hook:["Sales, stock, credits, expenses, invoices and customers in one web app", "Admin and staff logins, so staff only see what you allow", "Your old records loaded in, your team trained, 30 days of support and a monthly review"], cat:"build", name:"Custom Business Build", usd:999, from:true,
    pitch:"Your own web app for sales, stock, credits and expenses.",
    best:"Business owner who cannot get one true view of sales, stock, credits and expenses across the team, and is afraid of losing track of money and stock as the business grows.",
    get:["A custom web app in the style of ShopBoss, that your team opens in the browser", "Sales: every sale recorded, with the profit worked out", "Inventory: stock in and out, a running balance and a reorder level for each product", "Credits: who owes you, part payments and the balance per customer", "Expenses and invoices in the same place as sales", "Customer records, so you know who buys and who owes", "A KPI dashboard with revenue, profit, expenses and credits owed", "Admin and staff logins: staff see only what you allow", "Your business data kept separate from every other business", "Your existing records loaded in from the Excel sheets or notes you give me", "An optional AI assistant that explains totals the app has already checked, never sending customer names", "A process mapping session before anything is built", "Training for you and your team", "30 days of support after launch", "A monthly insight review of your numbers"],
@@ -1238,7 +1280,7 @@ var P = [
    q:"Where is my money going, and are we getting stronger?",
    did:"Multi user from day one, with personal and shared spaces. Budgets for any period, goals, an emergency fund, debt, net worth, and weekly and monthly reviews in plain words.",
    links:[["Open the demo full screen","demos/myfin/index.html#welcome"]]},
-  {id:"dgm", prob:"I wanted to know what really stops small business owners from making decisions.", built:"I coded 131 real owner questions from Reddit and Quora into a four layer framework.", out:"51% of the questions were an information gap: owners did not know what they needed to know. The model now shapes my content, course and builds.", name:"The Decision Gap Model", what:"A study of 131 real questions from small business owners, coded into the framework behind my content, course and builds.", status:"Research", tags:["Qualitative research","Framework","Data coding"], custom:true},
+  {id:"dgm", prob:"I wanted to know what really stops small business owners from making decisions.", built:"I coded 131 real owner questions from Reddit and Quora and built a framework from the patterns.", out:"51% of the questions were an information gap: owners did not know what they needed to know. The model now shapes my content, course and builds.", name:"The Decision Gap Model", what:"A study of 131 real questions from small business owners, coded into the framework behind my content, course and builds.", status:"Research", tags:["Qualitative research","Framework","Data coding"], custom:true},
   {id:"movie", prob:"A first time film producer needs to know where the money should go.", built:"I cut 1.47 million records down to 7,593 films with real budgets and revenue, then built a five page Power BI report.", out:"Studio films return 130% against 27% for independents. Films budgeted $1M to $20M underperform.", name:"What makes movies successful?", what:"Power BI World Championships entry. ROI by genre, studio and budget across 7,593 films, 2000 to 2025.", status:"Competition entry", tags:["Power BI","Python","Power Query"],
    media:[1,2,3,4,5].map(function(n){return {t:"img",src:"assets/movie-"+n+".webp"}}),
    cap:"The five report pages, as submitted.",
@@ -1259,8 +1301,9 @@ var P = [
    links:[["Open the report","https://drive.google.com/file/d/1aytdnRMAI07oRzrOtpssaRnsQ7qDOCw-/view"]]}
 ];
 
+var CASE = {shopboss:"shopboss",cms:"checkmystocks",myfin:"myfin",dgm:"decision-gap",movie:"movie-roi",alpha:"west-africa-strategy",unicorn:"unicorn-valuation"}; /* full story pages in projects/ */
 $("#projList").innerHTML = P.map(function(p,i){
-  return '<a class="proj rv" href="#showcase" data-p="'+p.id+'"><span class="idx">'+String(i+1).padStart(2,"0")+'</span>'+
+  return '<a class="proj rv" href="projects/'+CASE[p.id]+'/" data-p="'+p.id+'"><span class="idx">'+String(i+1).padStart(2,"0")+'</span>'+
     '<div><h3>'+p.name+'</h3><dl class="pbo"><div><dt>Problem</dt><dd>'+p.prob+'</dd></div><div><dt>What I built</dt><dd>'+p.built+'</dd></div><div><dt>Outcome</dt><dd>'+p.out+'</dd></div></dl></div>'+
     '<div class="tags"><span class="status"><i></i>'+p.status+'</span>'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'+
     '<span class="go" aria-hidden="true">&rarr;</span></a>';
@@ -1286,7 +1329,7 @@ function showP(id){
     '<div class="info"><span class="status"><i></i>'+p.status+'</span><h3 class="h3">'+(p.logo?'<img src="'+p.logo+'" alt="" width="40" height="40" style="display:inline-block;vertical-align:-6px;margin-right:12px;border-radius:10px">':'')+p.name+'</h3>'+
     '<dl><div><dt>The question</dt><dd>'+p.q+'</dd></div><div><dt>What I built</dt><dd>'+p.did+'</dd></div><div><dt>The outcome</dt><dd>'+p.out+'</dd></div></dl>'+
     '<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'+
-    '<div class="links">'+p.links.map(function(l){return '<a class="btn btn-ghost" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' &nearr;</a>'}).join("")+'<a class="btn btn-sky" href="#services">Build one for me <span class="arr">&rarr;</span></a></div></div></div>';
+    '<div class="links"><a class="btn btn-ghost" href="projects/'+CASE[p.id]+'/">Read the full story <span class="arr">&rarr;</span></a>'+p.links.map(function(l){return '<a class="btn btn-ghost" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' &nearr;</a>'}).join("")+'<a class="btn btn-sky" href="#services">Build one for me <span class="arr">&rarr;</span></a></div></div></div>';
   bindMedia(p); bindDemo();
   $$("[data-m]").forEach(function(b){ b.onclick = function(){ $$("[data-m]").forEach(function(x){x.classList.toggle("on",x===b)}); $("#mainMedia").innerHTML = mediaHTML(p.media[+b.dataset.m]); bindMedia(p); bindDemo(); }; });
 }
@@ -1297,23 +1340,22 @@ function bindMedia(p){
 }
 
 /* Decision Gap Model, from the published study (131 questions, Reddit and Quora) */
-var GAPS = [["Information gap","Didn’t know what they needed to know",51],["Financial visibility","Couldn’t see where the money was going",16],["Value communication","Couldn’t defend their own price",12],["Confidence gap","Knew what to do, weren’t doing it",11],["Competitive pressure","Eyes on the competitor, not themselves",9]];
+var GAPS = [["Information gap","Didn’t know what they needed to know",51],["Financial visibility","Couldn’t see where the money was going",16],["Value communication","Couldn’t defend their own price",12],["Fear and uncertainty","Fear or uncertainty held the decision back",11],["Competitive pressure","Eyes on the competitor, not themselves",9]];
 function renderDGM(){
   $("#stage").innerHTML = '<div class="pane"><div class="dg">'+
-    '<span class="mono" style="color:var(--sky-light)">The model. Four layers, one bridge</span>'+
+    '<span class="mono" style="color:var(--sky-light)">The model. Five decision stages</span>'+
     '<figure class="dg-art">'+$("#gapArt").innerHTML.replace(/id="dg/g,'id="dgx').replace(/#dg/g,'#dgx').replace(/"bridge"/,'"bridge on"')+'</figure>'+'<span class="mono" style="color:var(--sky-light)">What 131 real questions revealed. Share of questions by gap type</span>'+
     '<div class="gaps">'+GAPS.map(function(g,i){return '<div class="gap-row"><span>'+g[0]+'<small>'+g[1]+'</small></span><div class="gbar"><i data-w="'+g[2]+'" style="transition-delay:'+(i*90)+'ms"></i></div><span class="v">'+g[2]+'%</span></div>'}).join("")+'</div>'+
     '<p class="quote">&ldquo;If a business owner cannot answer the question, they cannot make the decision.&rdquo;</p>'+
     '</div><div class="info"><span class="status"><i></i>Research</span><h3 class="h3">The Decision Gap Model</h3>'+
     '<dl><div><dt>The question</dt><dd>Why do business owners with sales data still struggle to make decisions?</dd></div>'+
-    '<div><dt>What I did</dt><dd>Collected 131 unprompted questions from Nigerian SME owners on Reddit and Quora, coded each one by theme, decision type and gap, and built a framework from the patterns.</dd></div>'+
+    '<div><dt>What I did</dt><dd>Collected 131 unprompted questions from small business owners on Reddit and Quora, coded each one by theme, decision type and gap, and built a framework from the patterns.</dd></div>'+
     '<div><dt>What it produced</dt><dd>The Decision Gap series on LinkedIn, the Numbers Playbook course, and the way I scope every client build.</dd></div></dl>'+
     '<div class="tags"><span class="tag">Qualitative research</span><span class="tag">Data coding</span><span class="tag">Framework design</span></div>'+
-    '<div class="links"><a class="btn btn-ghost" href="https://selar.com/7948834os2" target="_blank" rel="noopener">See the Playbook &nearr;</a><a class="btn btn-sky" href="#contact">Find my gap <span class="arr">&rarr;</span></a></div></div></div>';
+    '<div class="links"><a class="btn btn-ghost" href="projects/decision-gap/">Read the full story <span class="arr">&rarr;</span></a><a class="btn btn-ghost" href="https://selar.com/7948834os2" target="_blank" rel="noopener">See the Playbook &nearr;</a><a class="btn btn-sky" href="#contact">Find my gap <span class="arr">&rarr;</span></a></div></div></div>';
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ $$(".gbar i").forEach(function(b){ b.style.transform = "scaleX("+(b.dataset.w/51)+")"; }); }); });
 }
 $$("#tabs .tab").forEach(function(t){ t.addEventListener("click", function(){ showP(t.dataset.p); }); });
-$$(".proj[data-p]").forEach(function(a){ a.addEventListener("click", function(){ showP(a.dataset.p); }); });
 showP("shopboss");
 var stageObs = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = $("#mainMedia video"); if(!v || reduce) return; if(e.isIntersecting){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); },{threshold:.25});
 stageObs.observe($("#stage"));
@@ -1380,6 +1422,51 @@ $("#copyBtn").addEventListener("click", function(){
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
 });
 $("#yr").textContent = new Date().getFullYear();
+})();
+</script>
+<!-- Visit tracking: GoatCounter (free, no cookies, no consent banner needed).
+     Put your GoatCounter code in GC_CODE. Until then nothing loads. -->
+<script>
+(function(){
+  var GC_CODE = "codrjay"; /* dashboard: codrjay.goatcounter.com */
+  if(!GC_CODE || GC_CODE === "GOATCOUNTER_CODE") return;
+  var s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://" + GC_CODE + ".goatcounter.com/count");
+  document.head.appendChild(s);
+
+  var PRODUCTS = {"2x2p5o2dt9":"holiday-playbook","7948834os2":"numbers-playbook","54saq11205":"profit-sales-tracker","13d2f47759":"shopboss-excel"};
+  function where(el){
+    var box = el.closest("#modal,#drawer,nav,header,section[id]");
+    if(!box) return "page";
+    if(box.id === "modal") return "service-details";
+    if(box.id === "drawer") return "cart";
+    if(box.tagName === "NAV") return "menu";
+    if(box.tagName === "HEADER") return "hero";
+    return box.id;
+  }
+  function linkEvent(a){
+    var h = a.getAttribute("href") || "", m;
+    if(/calendly\.com/.test(h)) return "book-call";
+    if((m = h.match(/selar\.com\/([\w]+)/))) return "buy-" + (PRODUCTS[m[1]] || m[1]);
+    if(/^mailto:/.test(h)) return "email";
+    if(/demos\/shopboss/.test(h)) return "demo-shopboss";
+    if(/demos\/myfin/.test(h)) return "demo-myfin";
+    if(/linkedin\.com\/pulse/.test(h)) return "read-article";
+    if(/linkedin\.com\/in\//.test(h)) return "social-linkedin";
+    if(/tiktok\.com/.test(h)) return "social-tiktok";
+    if(/instagram\.com/.test(h)) return "social-instagram";
+    if(/wa\.me|whatsapp/.test(h)) return "whatsapp";
+    return null;
+  }
+  document.addEventListener("click", function(e){
+    var name = null, el = e.target.closest("a[href]");
+    if(el){ name = linkEvent(el); }
+    else if((el = e.target.closest("[data-add],[data-madd]"))){ name = "add-to-cart-" + (el.dataset.add || el.dataset.madd); }
+    else if((el = e.target.closest("#copyBtn"))){ name = "copy-email"; }
+    if(!name || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({path: name + " (" + where(el) + ")", title: el.textContent.replace(/\s+/g, " ").trim().slice(0, 60), event: true});
+  }, true);
 })();
 </script>
 </body>
