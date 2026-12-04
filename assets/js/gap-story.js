@@ -1,19 +1,11 @@
-/* Decision Gap bridge story (4 Dec 2026).
-   An owner walks a five-plank bridge. Each plank has a hole sized by the share of
-   the 131 questions that got stuck at that stage. Blue planks fill each hole.
-   Plays once when scrolled into view, Replay button, reduced motion shows the end state.
-   Markup target: <div class="gs" data-gap-story></div> */
+/* Decision Gap bridge story (v2, 4 Dec 2026).
+   Left cliff: You, lost. Middle: the Decision Gap. A Business Intelligence bridge builds
+   across it, the owner walks over and arrives at a confident decision.
+   Plays when scrolled into view, replays each time it comes back, Replay button,
+   reduced motion shows the end state. Markup target: <div class="gs" data-gap-story></div> */
 (function () {
-  var STAGES = [
-    { n: "Sense", v: 47, q: "What is going on?" },
-    { n: "Interpret", v: 6 },
-    { n: "Decide", v: 34, q: "What should I do?" },
-    { n: "Act", v: 2 },
-    { n: "Communicate", v: 11 }
-  ];
   var NS = "http://www.w3.org/2000/svg";
-  var W = 1000, DECK = 268, L = 70, R = 930, SEC = (R - L) / 5, MAXH = 132;
-  var SPEED = 300; // units per second
+  var W = 1000, GL = 270, GR = 730, PLANKS = 9;
 
   function el(tag, attrs, parent, text) {
     var e = document.createElementNS(NS, tag);
@@ -23,59 +15,59 @@
     return e;
   }
   function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
-  function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
+  function easeIO(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   var uid = 0;
   function build(root) {
     var id = "gs" + (++uid);
     var big = root.clientWidth > 0 && root.clientWidth < 620;
     if (big) root.classList.add("big");
-    var BH = big ? 92 : 62, BY = big ? 30 : 60;
-    var svg = el("svg", { viewBox: "0 0 " + W + (big ? " 360" : " 440"), class: "gs-svg", role: "img", "aria-labelledby": id + "T " + id + "D" });
-    el("title", { id: id + "T" }, svg, "The Decision Gap: where 131 owner questions got stuck");
-    el("desc", { id: id + "D" }, svg, "An owner walks across a bridge with five planks: Sense, Interpret, Decide, Act and Communicate. Each plank has a hole sized by the share of questions stuck there: Sense 47 percent, Interpret 6, Decide 34, Act 2, Communicate 11. The owner stops at Sense and Decide, blue planks fill the holes, and the owner reaches a decision.");
+    var DECK = big ? 400 : 300, H = big ? 590 : 480, SC = big ? 1.3 : 1;
 
-    // gorge, cliffs and water
-    el("rect", { x: L, y: DECK, width: R - L, height: 440 - DECK, class: "gs-void" }, svg);
-    el("rect", { x: 0, y: DECK, width: L + 2, height: 440 - DECK, class: "gs-cliff" }, svg);
-    el("rect", { x: R - 2, y: DECK, width: W - R + 2, height: 440 - DECK, class: "gs-cliff" }, svg);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, class: "gs-svg", role: "img", "aria-labelledby": id + "T " + id + "D" });
+    el("title", { id: id + "T" }, svg, "The Decision Gap, and the bridge across it");
+    el("desc", { id: id + "D" }, svg, "On the left, you: lost, not sure what to do. In the middle, the Decision Gap. A bridge called Business Intelligence builds across the gap, and you walk over it to a confident decision on the other side.");
 
-    // rail
-    el("path", { d: "M" + L + " " + (DECK - 46) + " H" + R, class: "gs-rail" }, svg);
-    for (var p = 0; p <= 5; p++) el("path", { d: "M" + (L + p * SEC) + " " + (DECK - 46) + " V" + DECK, class: "gs-post" }, svg);
+    // gap and cliffs
+    el("rect", { x: GL, y: DECK, width: GR - GL, height: H - DECK, class: "gs-void" }, svg);
+    el("path", { d: "M0 " + DECK + " H" + GL + " V" + H + " H0 Z", class: "gs-cliff" }, svg);
+    el("path", { d: "M" + GR + " " + DECK + " H" + W + " V" + H + " H" + GR + " Z", class: "gs-cliff" }, svg);
+    el("path", { d: "M0 " + DECK + " H" + GL, class: "gs-edge" }, svg);
+    el("path", { d: "M" + GR + " " + DECK + " H" + W, class: "gs-edge" }, svg);
+    var gapLbl = el("text", { x: (GL + GR) / 2, y: H - (big ? 36 : 32), "text-anchor": "middle", class: "gs-gap" }, svg, "The Decision Gap");
 
-    var holes = [], fills = [], pcts = [], bubbles = [];
-    STAGES.forEach(function (s, i) {
-      var x0 = L + i * SEC, cx = x0 + SEC / 2;
-      var h = Math.max(6, MAXH * s.v / 47), hl = cx - h / 2, hr = cx + h / 2;
-      var hot = !!s.q;
-      // planks either side of the hole
-      el("rect", { x: x0 + 3, y: DECK, width: hl - x0 - 3, height: 16, rx: 3, class: "gs-plank" }, svg);
-      el("rect", { x: hr, y: DECK, width: x0 + SEC - 3 - hr, height: 16, rx: 3, class: "gs-plank" }, svg);
-      // the hole
-      el("rect", { x: hl, y: DECK, width: h, height: 16, class: "gs-hole" }, svg);
-      var f = el("rect", { x: hl - 2, y: DECK - 2, width: h + 4, height: 20, rx: 3, class: "gs-fill" }, svg);
-      holes.push({ l: hl, r: hr, hot: hot, w: h });
-      fills.push(f);
-      // labels
-      pcts.push(el("text", { x: cx, y: DECK + (big ? 72 : 76), "text-anchor": "middle", class: "gs-pct" + (hot ? " hot" : "") }, svg, s.v + "%"));
-      el("text", { x: cx, y: DECK + 112, "text-anchor": "middle", class: "gs-name" }, svg, s.n);
-      if (hot) {
-        var g = el("g", { class: "gs-bubble" }, svg);
-        var r = el("rect", { y: BY, height: BH, rx: BH / 2 }, g);
-        var t = el("text", { y: BY + BH / 2 + (big ? 14 : 10), "text-anchor": "middle" }, g, s.q);
-        var tail = el("path", { d: "" }, g);
-        bubbles.push({ g: g, r: r, t: t, tail: tail, cx: hl - 30 });
-      }
-    });
+    // bridge: planks, rail, label
+    var pw = (GR - GL) / PLANKS, planks = [];
+    for (var i = 0; i < PLANKS; i++) {
+      planks.push(el("rect", { x: GL + i * pw + 2, y: DECK, width: pw - 4, height: 18, rx: 3, class: "gs-plank" }, svg));
+    }
+    var rail = el("path", { d: "M" + (GL - 6) + " " + (DECK - 50) + " H" + (GR + 6), class: "gs-rail", pathLength: 1 }, svg);
+    var posts = [];
+    for (var j = 0; j <= 4; j++) {
+      var px = GL + j * (GR - GL) / 4;
+      posts.push(el("path", { d: "M" + px + " " + (DECK - 50) + " V" + DECK, class: "gs-post" }, svg));
+    }
+    var biG = el("g", { class: "gs-bi" }, svg);
+    el("text", { x: (GL + GR) / 2, y: DECK + (big ? 74 : 62), "text-anchor": "middle", class: "gs-bi-t" }, biG, "Business Intelligence");
+    if (!big) el("text", { x: (GL + GR) / 2, y: DECK + 92, "text-anchor": "middle", class: "gs-bi-s" }, biG, "your own numbers, made clear");
 
-    // finish
-    var flag = el("g", { class: "gs-flag", transform: "translate(" + (R + 26) + " " + DECK + ")" }, svg);
-    el("path", { d: "M0 0 V-92", class: "gs-pole" }, flag);
-    el("path", { d: "M0 -92 L36 -80 L0 -68 Z", class: "gs-pennant" }, flag);
+    // labels at each end
+    var yM = big ? 44 : 46, yB = big ? 112 : 98, yS1 = big ? 162 : 134, yS2 = big ? 204 : 162;
+    var left = el("g", { class: "gs-side left" }, svg);
+    el("text", { x: 30, y: yM, class: "gs-mono" }, left, "YOU, TODAY");
+    el("text", { x: 30, y: yB, class: "gs-big" }, left, "Lost.");
+    el("text", { x: 30, y: yS1, class: "gs-sub" }, left, "Not sure what");
+    el("text", { x: 30, y: yS2, class: "gs-sub" }, left, "to do next");
+    var right = el("g", { class: "gs-side right" }, svg);
+    el("text", { x: W - 30, y: yM, "text-anchor": "end", class: "gs-mono" }, right, "YOU, AFTER");
+    el("text", { x: W - 30, y: yB, "text-anchor": "end", class: "gs-big gs-win" }, right, "Confident.");
+    el("text", { x: W - 30, y: yS1, "text-anchor": "end", class: "gs-sub" }, right, "A clear decision,");
+    el("text", { x: W - 30, y: yS2, "text-anchor": "end", class: "gs-sub" }, right, "backed by numbers");
 
-    el("text", { x: 30, y: 36, class: "gs-mono" }, svg, "WHERE 131 OWNER QUESTIONS GOT STUCK");
-    var endTxt = el("text", { x: R + 52, y: 36, "text-anchor": "end", class: "gs-end" }, svg, "Decision made");
+    // flag on the right
+    var flag = el("g", { class: "gs-flag", transform: "translate(" + (W - 70) + " " + DECK + ")" }, svg);
+    el("path", { d: "M0 0 V-96", class: "gs-pole" }, flag);
+    el("path", { d: "M0 -96 L38 -83 L0 -70 Z", class: "gs-pennant" }, flag);
 
     // owner (feet at 0,0)
     var owner = el("g", { class: "gs-owner" }, svg);
@@ -84,85 +76,48 @@
     var legB = el("path", { d: "M0 -30 L0 0", class: "gs-leg" }, body);
     el("rect", { x: -11, y: -68, width: 22, height: 42, rx: 11, class: "gs-torso" }, body);
     el("circle", { cx: 0, cy: -82, r: 11, class: "gs-head" }, body);
-    var mark = el("text", { x: 0, y: -102, "text-anchor": "middle", class: "gs-q" }, body, "?");
+    var qm = el("text", { x: 0, y: -104, "text-anchor": "middle", class: "gs-q" }, body, "?");
+    var tick = el("path", { d: "M-9 -112 L-2 -104 L11 -120", class: "gs-tick" }, body);
 
     root.appendChild(svg);
-    if (root.hasAttribute("data-names")) {
-      var ol = document.createElement("ol"); ol.className = "gs-names";
-      STAGES.forEach(function (s) {
-        var li = document.createElement("li"); if (s.q) li.className = "hot";
-        li.innerHTML = "<span></span><b></b>"; li.firstChild.textContent = s.n; li.lastChild.textContent = s.v + "%";
-        ol.appendChild(li);
-      });
-      root.appendChild(ol);
-    }
-
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "gs-replay"; btn.textContent = "Replay";
     btn.setAttribute("aria-label", "Replay the bridge story");
     root.appendChild(btn);
 
-    // size bubbles to their text
-    bubbles.forEach(function (b) {
-      var w = 0;
-      try { w = b.t.getComputedTextLength(); } catch (e) {}
-      if (!w) w = b.t.textContent.length * 14;
-      var bw = w + 52, x = Math.min(Math.max(b.cx - bw / 2, 10), W - bw - 10);
-      b.r.setAttribute("x", x); b.r.setAttribute("width", bw);
-      b.t.setAttribute("x", x + bw / 2);
-      var ty = BY + BH - 1;
-      b.tail.setAttribute("d", "M" + (b.cx - 12) + " " + ty + " L" + b.cx + " " + (ty + 22) + " L" + (b.cx + 12) + " " + ty + " Z");
-    });
+    // timeline (seconds)
+    var X0 = big ? 230 : 215, X1 = W - 110;
+    var T_BUILD = 0.9, T_PLANK = 0.16, T_BUILT = T_BUILD + PLANKS * T_PLANK + 0.3;
+    var T_WALK = T_BUILT + 0.35, WALK = (X1 - X0) / 260, T_ARRIVE = T_WALK + WALK, TOTAL = T_ARRIVE + 0.8;
 
-    // timeline: walk segments with stops at the hot holes
-    var START = 24, END = R + 6, segs = [], t = 0.5, x = START;
-    holes.forEach(function (h, i) {
-      var stop = h.l - 18;
-      if (h.hot) {
-        segs.push({ t0: t, t1: t + (stop - x) / SPEED, x0: x, x1: stop }); t += (stop - x) / SPEED; x = stop;
-        h.ask = t; h.fill = t + 0.9; t += 1.6;
-      } else {
-        h.fill = t + (h.l - 40 - x) / SPEED;
-      }
-    });
-    segs.push({ t0: t, t1: t + (END - x) / SPEED, x0: x, x1: END }); t += (END - x) / SPEED;
-    var TOTAL = t + 0.3, DONE = t;
+    function render(t) {
+      // bridge builds plank by plank
+      planks.forEach(function (p, i) {
+        var k = ease((t - T_BUILD - i * T_PLANK) / 0.3);
+        p.style.opacity = k;
+        p.setAttribute("transform", "translate(0 " + ((1 - k) * 40).toFixed(1) + ")");
+      });
+      var r = easeIO((t - T_BUILD) / (PLANKS * T_PLANK + 0.2));
+      rail.style.strokeDashoffset = (1 - r).toFixed(3);
+      posts.forEach(function (p, i) { p.style.opacity = r > 0.001 && r >= i / 4 - 0.001 ? 1 : 0; });
+      biG.style.opacity = ease((t - T_BUILT + 0.2) / 0.4);
+      gapLbl.style.opacity = 1 - 0.55 * ease((t - T_BUILT) / 0.5);
 
-    function ownerX(tt) {
-      if (tt <= segs[0].t0) return { x: START, moving: false };
-      for (var i = 0; i < segs.length; i++) {
-        var s = segs[i];
-        if (tt < s.t0) return { x: s.x0, moving: false };
-        if (tt <= s.t1) return { x: s.x0 + (s.x1 - s.x0) * ((tt - s.t0) / (s.t1 - s.t0)), moving: true };
-      }
-      return { x: END, moving: false };
-    }
-
-    function render(tt) {
-      var o = ownerX(tt), ph = o.moving ? Math.sin(tt * 16) : 0;
-      owner.setAttribute("transform", "translate(" + o.x.toFixed(1) + " " + DECK + ")" + (big ? " scale(1.45)" : ""));
+      // owner walks across once the bridge is built
+      var w = (t - T_WALK) / WALK, moving = w > 0 && w < 1;
+      var x = X0 + (X1 - X0) * easeIO(w);
+      var ph = moving ? Math.sin(t * 15) : 0;
+      owner.setAttribute("transform", "translate(" + x.toFixed(1) + " " + DECK + ") scale(" + SC + ")");
       body.setAttribute("transform", "translate(0 " + (-Math.abs(ph) * 3).toFixed(2) + ")");
       legA.setAttribute("d", "M0 -30 L" + (ph * 9).toFixed(1) + " 0");
       legB.setAttribute("d", "M0 -30 L" + (-ph * 9).toFixed(1) + " 0");
-      var asking = false;
-      holes.forEach(function (h, i) {
-        var k = ease((tt - h.fill) / 0.45);
-        fills[i].style.opacity = k;
-        fills[i].setAttribute("transform", "translate(0 " + ((1 - k) * -150).toFixed(1) + ")");
-        pcts[i].classList.toggle("lit", tt >= h.fill);
-      });
-      var bi = 0;
-      holes.forEach(function (h) {
-        if (!h.hot) return;
-        var b = bubbles[bi++], vis = clamp((tt - h.ask) / 0.2) * (1 - clamp((tt - h.fill - 0.5) / 0.25));
-        b.g.style.opacity = vis;
-        b.g.setAttribute("transform", "translate(0 " + ((1 - vis) * 10).toFixed(1) + ")");
-        if (tt > h.ask && tt < h.fill + 0.4) asking = true;
-      });
-      mark.style.opacity = asking ? 1 : 0;
-      var e = ease((tt - DONE) / 0.5);
-      flag.style.opacity = 0.25 + 0.75 * e;
-      endTxt.style.opacity = e;
+
+      var a = ease((t - T_ARRIVE) / 0.45);
+      qm.style.opacity = 1 - ease((t - T_WALK) / 0.4);
+      tick.style.opacity = a;
+      left.style.opacity = 1 - 0.5 * ease((t - T_WALK) / 0.6);
+      right.style.opacity = 0.35 + 0.65 * a;
+      flag.style.opacity = 0.3 + 0.7 * a;
     }
 
     var raf = 0, t0 = 0, played = false;
@@ -177,13 +132,13 @@
       played = true; t0 = performance.now(); raf = requestAnimationFrame(frame);
     }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    root.gsRender = render; root.gsTotal = TOTAL; // used for video frames
+    root.gsRender = render; root.gsTotal = TOTAL; // used for preview videos
     if (reduce) { render(TOTAL); root.classList.add("done"); btn.hidden = true; return; }
     render(0);
     btn.addEventListener("click", play);
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
-        // plays each time it comes back into view; re-arms only once it has fully left the screen
+        // plays each time it comes back into view
         es.forEach(function (en) {
           if (en.intersectionRatio >= 0.55 && !played) play();
           else if (!en.isIntersecting) played = false;
